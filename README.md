@@ -11,22 +11,10 @@ Each feature on its own:
 
 ## Why it exists
 
-**CMake Plus** (JetBrains Marketplace id 12869), 57,780 downloads, paid
-subscription, vendor Artsiom Chapialiou. The same vendor's free sibling
-plugin ("CMake simple highlighter", 254k downloads) had its command-argument
-highlighting moved behind the paid plugin, which drew complaints about the
-business model on top of real bugs. Verbatim reviewer complaints:
-
-- *"The new version makes the IDE unresponsive and is really slow."*
-  (Jacob Hatami, 2023-11)
-- Two separate reviews (2021-12, 2022-10) from the same user reporting
-  **"License not found"** after repeated reactivation.
-- A real GitHub issue against the vendor's own repo: the plugin crashes on
-  startup after purchasing a license, "Access Denied" --
-  *"Plugin 'artsiomch.cmake.plus' failed to initialize and will be
-  disabled"*.
-- An upsell notification on every IDE boot, "with the intent to annoy
-  you/influence you psychologically."
+CMake files build the whole project, yet a typo in them shows up only when
+CMake fails at configure time. This plugin adds syntax and known-command
+highlighting and an unmatched-parenthesis inspection for `CMakeLists.txt`
+and `*.cmake` files, so the mistake is visible while you type.
 
 ## Why built this way
 
@@ -37,8 +25,8 @@ business model on top of real bugs. Verbatim reviewer complaints:
 - **Hand-rolled lexer** (`CMakeLexer`), the same pattern I already use in `nginx-companion` and `graphql-companion`: CMake's
   syntax is small and stable enough that a manual scanner is simpler than
   wiring up a full grammar for it, and a small, well-tested lexer is much
-  less likely to cause the "unresponsive and slow" complaint above than
-  a heavier general-purpose parser running on every keystroke.
+  less likely to slow the editor down than a heavier general-purpose
+  parser running on every keystroke.
 - **Opt-in by filename/content, not by hijacking every text file.**
   `CMakeLists.txt` and `*.cmake` are matched directly; anything else needs
   two independent content hints (`project(`, `add_executable(`, etc.)
